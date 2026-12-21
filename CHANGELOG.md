@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-21
+- 新增：`send-daily-mail.js`，每日用 Gmail SMTP 寄出 jerry、lushi、yuming 的等級、現在經驗值與昨天成長%（升級當天顯示「升級了」；缺資料顯示「—」），alucard 不寄。
+- 修改：`.github/workflows/update.yml` 在抓資料與 commit 之後新增「Send daily mail」步驟，僅排程與手動執行時跑，失敗不擋部署；nodemailer 只在 CI 內安裝，不進 `package.json`。
+- 原因：讓夥伴每天收到經驗進度。資料日期不是昨天時不寄，避免寄出過期資料。需設定 Secrets：`GMAIL_USER`、`GMAIL_APP_PASSWORD`、`MAIL_TO`。
+
 ## 2026-10-28
 - 新增：`mcp-server.js`，本機 stdio MCP server，提供 `list_characters`、`get_profile`、`get_history`、`lookup_character`、`refresh_character` 五個工具。
 - 新增：`package.json`（依賴 `@modelcontextprotocol/sdk`、`zod`，僅 MCP server 使用）與 `README.md`。
