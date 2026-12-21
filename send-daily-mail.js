@@ -54,7 +54,7 @@ function fmtBest(b) {
 }
 
 function buildMail(rows, date) {
-  const subject = `${twDay(0).slice(2).replace(/-/g, '')}經驗追蹤`; // 例：261221經驗追蹤（寄出當天的台北日期）
+  const subject = `楓之谷每日經驗追蹤 ${date}`; // 日期為資料日期，例：楓之谷每日經驗追蹤 2026-12-20
   const text = [`資料日期：${date}`, ...rows.map(r =>
     `${r.name}  Lv${r.lv}  ${r.rate.toFixed(3)}%  昨日 ${r.gain}  最高戰力 ${fmtBest(r.best)}`)].join('\n');
   const td = 'style="padding:6px 12px;border:1px solid #ddd"';
