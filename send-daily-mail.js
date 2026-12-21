@@ -49,8 +49,7 @@ function bestPower(id, read) {
 }
 function fmtBest(b) {
   if (!b) return '—';
-  const pre = [b.eq && `裝備${b.eq}`, b.hy && `極限屬性${b.hy}`, b.ab && `能力${b.ab}`].filter(Boolean).join('・');
-  return `${b.cp.toLocaleString('en-US')}${pre ? `（${pre}）` : ''}`;
+  return b.cp.toLocaleString('en-US');
 }
 
 function buildMail(rows, date) {
