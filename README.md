@@ -17,7 +17,7 @@ claude mcp add tms-ms -- node /絕對路徑/mcp-server.js
 `refresh_character` 會消耗 Nexon API 額度（約 85 次），在背景執行，同角色冷卻 2 分鐘。
 
 ## 每日 Email
-`send-daily-mail.js` 會在每天自動更新資料後，寄出 jerry、lushi、yuming 的等級、現在經驗值與昨天成長%（alucard 不寄）。
+`send-daily-mail.js` 會在每天自動更新資料後，寄出 jerry、lushi、yuming 的等級、現在經驗值、昨天成長%與歷史最高戰力（alucard 不寄）。最高戰力來自 `public/data/<id>/power.json`，由 `fetch-data.js` 每天累積。
 - 本機預覽內容：`node send-daily-mail.js --dry-run`（不會寄信）。
 - 需要 GitHub Secrets：`GMAIL_USER`（寄件 Gmail）、`GMAIL_APP_PASSWORD`（Gmail 應用程式密碼）、`MAIL_TO`（收件人，逗號分隔，以密件副本寄出）。
 - 資料日期不是昨天（代表抓取失敗）或未設定 Secrets 時會略過寄信；寄信失敗不影響網站部署。

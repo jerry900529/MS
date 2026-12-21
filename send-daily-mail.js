@@ -34,18 +34,34 @@ function summarize(id) {
       ? `升級了（Lv${before.lv}→Lv${today.lv}）`
       : `+${(today.rate - before.rate).toFixed(3)}%`;
   }
-  return { id, name: b.character_name, lv: b.character_level, rate: Number(b.character_exp_rate), date, gain };
+  return { id, name: b.character_name, lv: b.character_level, rate: Number(b.character_exp_rate), date, gain, best: bestPower(id, read) };
+}
+
+// 歷史最高戰力：取 power.json 的最大值（同值取最新）；沒有紀錄檔時退回目前的戰鬥力
+function bestPower(id, read) {
+  let pts = [];
+  try { pts = read('power.json').points; } catch {}
+  if (!pts.length) {
+    const cp = Number(read('profile.json').data.stat?.final_stat?.find(s => s.stat_name === '戰鬥力')?.stat_value);
+    return cp ? { cp, d: '', eq: null, hy: null, ab: null } : null;
+  }
+  return pts.reduce((m, p) => (p.cp >= m.cp ? p : m));
+}
+function fmtBest(b) {
+  if (!b) return '—';
+  const pre = [b.eq && `裝備${b.eq}`, b.hy && `極限屬性${b.hy}`, b.ab && `能力${b.ab}`].filter(Boolean).join('・');
+  return `${b.cp.toLocaleString('en-US')}${pre ? `（${pre}）` : ''}`;
 }
 
 function buildMail(rows, date) {
-  const subject = `楓之谷每日經驗 ${date}`;
+  const subject = `${twDay(0).slice(2).replace(/-/g, '')}經驗追蹤`; // 例：261221經驗追蹤（寄出當天的台北日期）
   const text = [`資料日期：${date}`, ...rows.map(r =>
-    `${r.name}（${r.id}）  Lv${r.lv}  ${r.rate.toFixed(3)}%  昨日 ${r.gain}`)].join('\n');
+    `${r.name}  Lv${r.lv}  ${r.rate.toFixed(3)}%  昨日 ${r.gain}  最高戰力 ${fmtBest(r.best)}`)].join('\n');
   const td = 'style="padding:6px 12px;border:1px solid #ddd"';
   const html = `<p>資料日期：${esc(date)}</p>
 <table style="border-collapse:collapse;font-size:15px">
-<tr style="background:#f3f3f3"><th ${td}>角色</th><th ${td}>ID</th><th ${td}>等級</th><th ${td}>現在經驗值</th><th ${td}>昨天練了</th></tr>
-${rows.map(r => `<tr><td ${td}>${esc(r.name)}</td><td ${td}>${esc(r.id)}</td><td ${td}>Lv${r.lv}</td><td ${td}>${r.rate.toFixed(3)}%</td><td ${td}>${esc(r.gain)}</td></tr>`).join('\n')}
+<tr style="background:#f3f3f3"><th ${td}>角色</th><th ${td}>等級</th><th ${td}>現在經驗值</th><th ${td}>昨天練了</th><th ${td}>最高戰力</th></tr>
+${rows.map(r => `<tr><td ${td}>${esc(r.name)}</td><td ${td}>Lv${r.lv}</td><td ${td}>${r.rate.toFixed(3)}%</td><td ${td}>${esc(r.gain)}</td><td ${td}>${esc(fmtBest(r.best))}</td></tr>`).join('\n')}
 </table>`;
   return { subject, text, html };
 }

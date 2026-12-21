@@ -88,6 +88,22 @@ async function updateHistory(id, ocid, latest, cap = 60) {
   fs.writeFileSync(f.hist, JSON.stringify(h));
 }
 
+// 戰鬥力紀錄：API 只提供「目前穿著那一套」的戰力，所以每天存一點（含當時使用的預設），之後才能查歷史最高
+function updatePower(id, next) {
+  const stat = next.stat;
+  const cp = Number(stat?.final_stat?.find((s) => s.stat_name === '戰鬥力')?.stat_value);
+  if (!cp || !stat.date) return;
+  const f = files(id), pf = path.join(f.dir, 'power.json');
+  let h = { points: [] };
+  try { h = JSON.parse(fs.readFileSync(pf, 'utf8')); } catch {}
+  const d = String(stat.date).slice(0, 10);
+  h.points = h.points.filter((p) => p.d !== d);
+  h.points.push({ d, cp, eq: next.equip?.preset_no ?? null, hy: next.hyper?.use_preset_no ?? null, ab: next.ability?.preset_no ?? null });
+  h.points.sort((a, b) => (a.d < b.d ? -1 : 1));
+  fs.mkdirSync(f.dir, { recursive: true });
+  fs.writeFileSync(pf, JSON.stringify(h));
+}
+
 const running = new Map();
 // 抓取單一角色的全部資料；抓失敗的欄位保留舊值。同一角色同時間只會有一個在跑
 function refresh(id) {
@@ -114,6 +130,7 @@ function refresh(id) {
       }
     } catch (e) { errors.guild = e.code || e.message; }
     try { await updateHistory(id, ocid, date); } catch (e) { errors.history = e.code || e.message; }
+    if (!errors.stat) { try { updatePower(id, next); } catch (e) { errors.power = e.message; } }
     const out = { updated: Date.now(), data: next, errors };
     fs.mkdirSync(f.dir, { recursive: true });
     fs.writeFileSync(f.out, JSON.stringify(out));
@@ -136,7 +153,7 @@ async function refreshAll(ids, log = console.log) {
   return ok;
 }
 
-module.exports = { refresh, refreshAll, readCache, characters, isRunning: (id) => running.has(id), hasKey: () => !!API_KEY };
+module.exports = { updatePower, refresh, refreshAll, readCache, characters, isRunning: (id) => running.has(id), hasKey: () => !!API_KEY };
 
 if (require.main === module) {
   const ids = process.argv.slice(2);

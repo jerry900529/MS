@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-21（二）
+- 修改：每日 Email 拿掉 ID 欄，主旨改為「YYMMDD經驗追蹤」（例：261221經驗追蹤，日期為寄出當天的台北日期），表格最右邊新增「最高戰力」欄，並標註當時使用的裝備／極限屬性／能力預設。
+- 新增：`public/data/<id>/power.json`，由 `fetch-data.js` 的 `updatePower` 每天記錄戰鬥力與當時使用的預設；信裡的最高戰力取這份紀錄的最大值。已用目前資料建立第一筆。
+- 原因：Nexon API 只提供目前穿著那一套的戰鬥力，沒有各預設各自的戰力，無法直接算出「戰力最高的預設」，所以改成每天累積紀錄。只會包含實際換上過的預設，需要時間累積才有參考價值。
+
 ## 2026-12-21
 - 新增：`send-daily-mail.js`，每日用 Gmail SMTP 寄出 jerry、lushi、yuming 的等級、現在經驗值與昨天成長%（升級當天顯示「升級了」；缺資料顯示「—」），alucard 不寄。
 - 修改：`.github/workflows/update.yml` 在抓資料與 commit 之後新增「Send daily mail」步驟，僅排程與手動執行時跑，失敗不擋部署；nodemailer 只在 CI 內安裝，不進 `package.json`。
