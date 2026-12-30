@@ -39,7 +39,7 @@ b{font-weight:650}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px}
 .topbar .brand{opacity:.8;letter-spacing:.14em;font-size:.75rem}
 .topbar .spacer{flex:1}.topbar .toplink{color:inherit;text-decoration:none;font-weight:650;padding:6px 14px;border:1px solid #ffffff33;border-radius:var(--r2)}.topbar .toplink:hover{border-color:var(--accent);color:var(--accent)}
-.topbar button.toplink[hidden]{display:none}.topbar button.toplink{background:none;color:inherit;font:inherit;font-weight:650;cursor:pointer}.topbar .toplink small{opacity:.7;font-weight:500}
+.topbar .toplink[hidden]{display:none}.topbar button.toplink{background:none;color:inherit;font:inherit;font-weight:650;cursor:pointer}.topbar .toplink small{opacity:.7;font-weight:500}
 #logDlg,#qDlg{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);width:min(560px,calc(100vw - 32px));max-height:80vh;padding:0}
 #logDlg::backdrop,#qDlg::backdrop{background:#0009}#logDlg .hd,#qDlg .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
 #logDlg .hd b,#qDlg .hd b{font-size:1.05rem}#logDlg .hd button,#qDlg .hd button{background:none;border:0;color:var(--mute);font-size:1.3rem;cursor:pointer}
@@ -231,7 +231,7 @@ html.lk-reveal body>*:not(#lkLoad){animation:lkfade .5s ease both}
   addEventListener('unhandledrejection',function(){if(h.classList.contains('lk-loading')&&!L.hasAttribute('data-err'))window.lkFail('顯示資料時發生錯誤，請重新整理後再試')});
 })();
 </script>
-<div class="topbar"><div class="wrap"><span class="brand">MAPLESTORY · TMS</span><span class="spacer"></span><button type="button" class="toplink" id="qBtn" hidden aria-label="角色查詢">🔍<span class="tl"> 角色查詢</span></button><button type="button" class="toplink" id="logBtn" aria-label="更新日誌">📝<span class="tl"> 更新日誌</span> <small id="logVer"></small></button><a class="toplink" href="loot.html" aria-label="王團撿寶">⚔<span class="tl"> 王團撿寶</span></a><label>角色<select id="who" aria-label="切換角色"></select></label></div></div>
+<div class="topbar"><div class="wrap"><span class="brand">MAPLESTORY · TMS</span><span class="spacer"></span><button type="button" class="toplink" id="qBtn" hidden aria-label="角色查詢">🔍<span class="tl"> 角色查詢</span></button><button type="button" class="toplink" id="logBtn" aria-label="更新日誌">📝<span class="tl"> 更新日誌</span> <small id="logVer"></small></button><a class="toplink" href="loot.html" aria-label="王團撿寶" hidden>⚔<span class="tl"> 王團撿寶</span></a><label>角色<select id="who" aria-label="切換角色"></select></label></div></div>
 <header class="hero"><div class="wrap">
   <div class="avatar" id="avatar">🍁</div>
   <div><h1 id="name"></h1><div class="sub" id="tagline"></div><div class="chips" id="chips"></div><div class="expwrap" id="expbar" hidden>
